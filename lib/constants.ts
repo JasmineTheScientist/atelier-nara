@@ -20,7 +20,7 @@ export const whatsappLink = (message: string = WHATSAPP_DEFAULT_MESSAGE) =>
 export const productOrderLink = (name: string, priceLabel: string) =>
   whatsappLink(`Bonjour, je souhaite commander : ${name} - ${priceLabel}`);
 
-/** URL publique du site (SEO / Open Graph) — à mettre à jour après déploiement */
+/** URL publique du site (SEO / Open Graph)  */
 export const SITE_URL = "https://atelier-nara.vercel.app";
 
 export const SHOP = {
