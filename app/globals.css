@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* compense la navbar sticky */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-sand font-sans text-ink antialiased;
+  }
+
+  /* Focus clavier bien visible (accessibilité) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ink ring-offset-2 ring-offset-sand;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  /* Boutons */
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold tracking-wide transition duration-300 ease-out active:scale-[.98];
+  }
+  .btn-dark {
+    @apply btn bg-ink text-sand hover:bg-ink-700;
+  }
+  .btn-light {
+    @apply btn bg-sand text-ink hover:bg-white;
+  }
+  .btn-outline {
+    @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-sand;
+  }
+  .btn-whatsapp {
+    /* vert WhatsApp assombri : contraste AA avec le texte blanc */
+    @apply btn bg-[#13804A] text-white hover:bg-[#0F6B3D];
+  }
+
+  /* Sur-titre de section */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark;
+  }
+
+  /* Titre de section : sans-serif gras, serré */
+  .h-section {
+    @apply font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl;
+  }
+}
